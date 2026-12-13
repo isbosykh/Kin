@@ -1,5 +1,7 @@
 # Batchmode tests (Unity 7000.0.0a23)
 
+Автоматический запуск вместе с остальными проверками: `py tools/ci/check.py --full`, см. [tools/ci/README.md](ci/README.md).
+
 Проверено 2026-12-13 на Windows. Основной Editor держал `Library` — прогон шёл из копии проекта `C:/Users/isbosykh/Kin-batch-bootstrap` (robocopy без `Library`/`Temp`/`Logs`/`Obj`/`UserSettings`/`Artifacts`/`.git`).
 
 ## Editor
