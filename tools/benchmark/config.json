@@ -1,5 +1,4 @@
 {
   "enabled": true,
-  "python_path": "C:\\Users\\isbosykh\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
   "db_path": "tools/benchmark/data/benchmark.sqlite3"
 }

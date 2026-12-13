@@ -41,7 +41,7 @@ from _support import (
     temp_db_path,
 )
 
-PYTHON = Path(r"C:\Users\isbosykh\AppData\Local\Programs\Python\Python312\python.exe")
+PYTHON = Path(sys.executable)
 CLI = BENCHMARK_ROOT / "cli.py"
 
 

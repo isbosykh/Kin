@@ -1,13 +1,13 @@
 # Agent Benchmark (M0.0.1)
 
-Local Cursor Hooks → SQLite collector. **Implemented:** Python 3.12 (path in `config.json`), stdlib only, fail-open, no network I/O from this package.
+Local Cursor Hooks → SQLite collector. **Implemented:** Python 3.12, stdlib only, fail-open, no network I/O from this package.
 
 This file is the primary operator source for M0.0.1.
 
 ## Requirements / install
 
-- Python **3.12** at the path in `tools/benchmark/config.json` → `python_path`  
-  Default in repo: `C:\Users\isbosykh\AppData\Local\Programs\Python\Python312\python.exe`
+- Python **3.12**. Interpreter = `sys.executable` of whoever runs the CLI/tests.
+  Optional `python_path` in `config.json` is used only if that file exists; it is a local override, not part of the shared contract (no machine path is committed).
 - No third-party packages (stdlib: `sqlite3`, `json`, `csv`, `argparse`, …)
 - Cursor Hooks enabled for this workspace (`.cursor/hooks.json`)
 
@@ -18,7 +18,7 @@ Runtime dirs (gitignored): `tools/benchmark/data/`, `tools/benchmark/reports/`.
 Chain (as wired in repo):
 
 1. `.cursor/hooks.json` — registers `sessionStart` / `sessionEnd` / `subagentStart` / `subagentStop` / tool / shell / file / `preCompact` / `stop` → `.cursor/hooks/collect.cmd`
-2. `collect.cmd` — reads `python_path` from `config.json` (or `KIN_BENCHMARK_PYTHON` / `KIN_BENCHMARK_PYTHON_PATH`); missing/invalid python → **exit 0**
+2. `collect.cmd` — picks python in order: `KIN_BENCHMARK_PYTHON`, `KIN_BENCHMARK_PYTHON_PATH`, optional `python_path` from `config.json` (if file exists), fallback `py -3`, then `%LOCALAPPDATA%\Programs\Python\Python*` (directory name descending, not a numeric version sort: `Python39` sorts before `Python313`; WindowsApps stub ignored); python not found → **exit 0**
 3. `.cursor/hooks/collect.py` — stdin JSON → `tools.benchmark.collector.ingest`; any exception → **exit 0** (fail-open)
 
 Subagent **task text is not stored** — only `task_len` / `task_hash`. File/shell payloads are redacted (`redact.py`: path/size/hash; no content, edits text, or full command).
@@ -35,7 +35,7 @@ Subagent **task text is not stored** — only `task_len` / `task_hash`. File/she
 
 ## CLI
 
-Run from repo root with the configured Python 3.12:
+Run from repo root with Python 3.12 (`python` / `python3` / `py -3`):
 
 ```text
 python tools/benchmark/cli.py doctor
@@ -55,7 +55,7 @@ python tools/benchmark/cli.py import-csv path/to/usage.csv
 | `models` | Session model counts + separate `usage` lines from `usage_csv` sums |
 | `context` | JSON metrics + recommendations only (`analyze_context`); does not block agents |
 | `report --last` | Last session fields; token/cost columns print as stored (usually NULL) + `usage_csv_rows` |
-| `doctor` | Checks python_path, hooks files, enabled/OFF, DB writable; prints OK/FAIL/WARN; exit 0 |
+| `doctor` | Checks python (`sys.executable` or existing `python_path`), hooks files, enabled/OFF, DB writable; prints OK/FAIL/WARN; exit 0 |
 | `export` | JSON dump of sessions + subagents (subset of columns) |
 | `import-csv` | Idempotent Dashboard Usage CSV → `usage_csv` (`INSERT OR IGNORE` by row hash) |
 
@@ -109,7 +109,7 @@ Not in this stage (do not expect them in this package):
 
 ## Layout (code)
 
-- `config.json` / `config.py` — enabled, python_path, db_path
+- `config.json` / `config.py` — enabled, db_path, optional local python_path (`resolve_python()`)
 - `schema.sql` / `db.py` — WAL SQLite
 - `collector.py` — hook JSON → rows
 - `redact.py` — path/size/hash only

@@ -13,7 +13,7 @@ def run_doctor(db_path: str | None = None) -> tuple[int, list[str]]:
     """Return (exit_code, lines). Exit always 0 for hooks friendliness; lines carry fail/ok."""
     lines: list[str] = []
     conf = cfg.load_config()
-    py = Path(conf.get("python_path") or "")
+    py = cfg.resolve_python()
     if py.is_file():
         lines.append(f"OK python_path={py}")
     else:

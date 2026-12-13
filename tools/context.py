@@ -1,5 +1,6 @@
 """Print selected Markdown sections. Python 3.9+, no dependencies."""
 import argparse
+import sys
 import re
 from pathlib import Path
 
@@ -23,6 +24,8 @@ def section(key):
     return f'[{name} L{start+1}]\n' + '\n'.join(lines[start:end]).strip()
 
 if __name__ == '__main__':
+    sys.stdout.reconfigure(encoding='utf-8', errors='strict')
+    sys.stderr.reconfigure(encoding='utf-8', errors='strict')
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('topics', nargs='+', choices=sorted(topics))
     args = parser.parse_args()

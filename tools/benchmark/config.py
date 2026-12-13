@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -14,7 +15,6 @@ DEFAULT_DB = PKG / "data" / "benchmark.sqlite3"
 def load_config() -> dict:
     data = {
         "enabled": True,
-        "python_path": r"C:\Users\isbosykh\AppData\Local\Programs\Python\Python312\python.exe",
         "db_path": str(DEFAULT_DB),
     }
     if CONFIG_PATH.is_file():
@@ -25,6 +25,16 @@ def load_config() -> dict:
         except (OSError, json.JSONDecodeError):
             pass
     return data
+
+
+def resolve_python() -> Path:
+    """Optional local python_path if it is an existing file, else the current interpreter."""
+    raw = load_config().get("python_path")
+    if raw:
+        p = Path(str(raw))
+        if p.is_file():
+            return p
+    return Path(sys.executable)
 
 
 def resolve_db_path(explicit: str | None = None) -> Path:
