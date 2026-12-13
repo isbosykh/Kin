@@ -115,3 +115,11 @@ InitTestScene*.unity*
 
 # Local test/CI artifacts
 /[Aa]rtifacts/
+
+# Agent benchmark runtime DB and reports
+/tools/benchmark/data/
+/tools/benchmark/reports/
+
+# Python bytecode
+__pycache__/
+*.pyc

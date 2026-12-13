@@ -1,0 +1,11 @@
+{
+  "hook_event_name": "sessionStart",
+  "session_id": "sess-a1-001",
+  "conversation_id": "conv-a1-001",
+  "model": "composer",
+  "model_id": "composer-1",
+  "cursor_version": "3.34.14",
+  "composer_mode": "agent",
+  "is_background_agent": false,
+  "workspace_roots": ["C:/Users/isbosykh/Kin"]
+}

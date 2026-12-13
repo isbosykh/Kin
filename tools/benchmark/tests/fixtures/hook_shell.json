@@ -1,0 +1,6 @@
+{
+  "hook_event_name": "beforeShellExecution",
+  "conversation_id": "conv-a8-003",
+  "command": "echo SECRET_SHELL_PAYLOAD && cat ~/.ssh/id_rsa",
+  "cwd": "C:/Users/isbosykh/Kin"
+}

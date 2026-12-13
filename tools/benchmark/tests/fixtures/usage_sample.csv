@@ -1,0 +1,3 @@
+Date,Kind,Model,Max Mode,Input (w/ Cache Write),Input (w/o Cache Write),Cache Read,Output Tokens,Total Tokens,Cost
+2026-05-13,Included,composer,No,100,80,20,40,140,0.01
+2026-05-13,Included,composer,No,50,40,10,20,70,0.005
