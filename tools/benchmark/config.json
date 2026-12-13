@@ -1,0 +1,4 @@
+{
+  "enabled": true,
+  "db_path": "tools/benchmark/data/benchmark.sqlite3"
+}

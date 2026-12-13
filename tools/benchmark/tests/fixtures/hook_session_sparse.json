@@ -1,0 +1,4 @@
+{
+  "hook_event_name": "sessionStart",
+  "session_id": "sess-a2-sparse"
+}

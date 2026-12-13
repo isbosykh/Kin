@@ -29,3 +29,14 @@
 Основной чат Agent координирует работу. Если пользователь запросил Fast, Standard или Full, прочитай [порядок запуска](docs/roles.md). Вызови только нужные роли. При отсутствии инструмента делегирования явно отметь, какие проверки остались без независимого исполнителя. Не выдавай самопроверку за независимое ревью. Исполнители не делегируют дальше.
 
 После фиксации QA-набора разработчик сохраняет его без изменений. Запрещены обходы через Ignore, фильтры, исключение сборок, изменение эталонных данных или порогов. Изменение требований оформляется отдельно. До заявления о готовности укажи число запущенных, пропущенных и упавших тестов, если доступен отчёт. Ноль обнаруженных тестов не подтверждает корректность.
+
+## Cross-platform compatibility
+
+- Development environment: Windows.
+- CI environment: Linux (Ubuntu).
+- Never hardcode machine-specific absolute paths.
+- Use sys.executable for Python subprocesses.
+- Use pathlib for filesystem operations.
+- Respect case-sensitive filesystems.
+- Keep shared automation platform-independent.
+- Store machine-specific configuration outside Git.

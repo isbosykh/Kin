@@ -1,0 +1,8 @@
+{
+  "hook_event_name": "subagentStart",
+  "conversation_id": "conv-a3-001",
+  "subagent_id": "sub-a",
+  "subagent_type": "explore",
+  "is_parallel_worker": true,
+  "task": "probe A"
+}

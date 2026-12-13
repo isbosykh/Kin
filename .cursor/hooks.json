@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      {
+        "command": ".cursor/hooks/collect.cmd"
+      }
+    ],
+    "sessionEnd": [
+      {
+        "command": ".cursor/hooks/collect.cmd"
+      }
+    ],
+    "subagentStart": [
+      {
+        "command": ".cursor/hooks/collect.cmd"
+      }
+    ],
+    "subagentStop": [
+      {
+        "command": ".cursor/hooks/collect.cmd"
+      }
+    ],
+    "preToolUse": [
+      {
+        "command": ".cursor/hooks/collect.cmd"
+      }
+    ],
+    "postToolUse": [
+      {
+        "command": ".cursor/hooks/collect.cmd"
+      }
+    ],
+    "postToolUseFailure": [
+      {
+        "command": ".cursor/hooks/collect.cmd"
+      }
+    ],
+    "beforeShellExecution": [
+      {
+        "command": ".cursor/hooks/collect.cmd"
+      }
+    ],
+    "afterShellExecution": [
+      {
+        "command": ".cursor/hooks/collect.cmd"
+      }
+    ],
+    "beforeReadFile": [
+      {
+        "command": ".cursor/hooks/collect.cmd"
+      }
+    ],
+    "afterFileEdit": [
+      {
+        "command": ".cursor/hooks/collect.cmd"
+      }
+    ],
+    "preCompact": [
+      {
+        "command": ".cursor/hooks/collect.cmd"
+      }
+    ],
+    "stop": [
+      {
+        "command": ".cursor/hooks/collect.cmd"
+      }
+    ]
+  }
+}
