@@ -1,0 +1,4 @@
+repository "Kin/Kin@3826014@cloud"
+  path "/"
+    br "/main"
+    co "/main"
