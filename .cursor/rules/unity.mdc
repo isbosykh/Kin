@@ -1,0 +1,7 @@
+---
+description: unity
+globs: "**/*.{unity,prefab,asset,meta,asmdef}"
+alwaysApply: false
+---
+
+Сохраняй ссылки GUID и пары .meta. Проверь diff на пересериализацию, способ отката и открытие в совместимом редакторе.

@@ -1,0 +1,7 @@
+---
+description: architecture
+globs: "**/*.cs"
+alwaysApply: false
+---
+
+Проверь владельца состояния по docs/INDEX.md. Для массовых вычислений проверь границу ECS и C#. Не вноси зависимости Unity в чистые правила.

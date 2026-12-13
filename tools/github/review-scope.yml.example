@@ -1,0 +1,30 @@
+name: Review scope
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  scope:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: List sensitive paths in the proposed merge
+        shell: bash
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          git diff --no-renames --name-only -z "$BASE" HEAD > "$RUNNER_TEMP/paths"
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          files = (Path(os.environ['RUNNER_TEMP'])/'paths').read_bytes().split(b'\0')
+          pattern = re.compile(r'(^|/)tests/|^([.]github|[.]cursor|tools|packages|projectsettings)/|^agents[.]md$|[.](asmdef|asmref)$', re.I)
+          names = [os.fsdecode(p) for p in files if p and pattern.search(os.fsdecode(p))]
+          print('Sensitive paths:', json.dumps(names))
+          if names:
+              print('::warning::Review changes to tests or project configuration. See file list above.')
+          PY

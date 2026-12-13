@@ -1,0 +1,14 @@
+# Replace @OWNER with a real user or team with write access.
+**/Tests/Acceptance/ @OWNER
+**/Tests/Regression/ @OWNER
+**/Tests/Multiplayer/ @OWNER
+**/Tests/Simulation/ @OWNER
+**/Tests/Performance/ @OWNER
+*.asmdef @OWNER
+*.asmref @OWNER
+/.github/ @OWNER
+/.cursor/ @OWNER
+/AGENTS.md @OWNER
+/tools/ @OWNER
+/Packages/ @OWNER
+/ProjectSettings/ @OWNER
